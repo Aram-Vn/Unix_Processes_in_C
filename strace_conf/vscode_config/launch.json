@@ -1,0 +1,38 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "gdb: follow parent",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${fileDirname}/dbg.out",
+      "cwd": "${fileDirname}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "stopAtEntry": true,
+      "preLaunchTask": "build (debug)",
+      "setupCommands": [{ "text": "-gdb-set follow-fork-mode parent" }]
+    },
+    {
+      "name": "gdb: follow child",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${fileDirname}/dbg.out",
+      "cwd": "${fileDirname}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb",
+      "stopAtEntry": true,
+      "preLaunchTask": "build (debug)",
+      "setupCommands": [{ "text": "-gdb-set follow-fork-mode child" }]
+    },
+    {
+      "name": "gdb: attach to running process",
+      "type": "cppdbg",
+      "request": "attach",
+      "program": "${fileDirname}/dbg.out",
+      "processId": "${command:pickProcess}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb"
+    }
+  ]
+}

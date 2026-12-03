@@ -1,0 +1,41 @@
+{
+	"name": "strace-log-syntax",
+	"displayName": "strace Log Syntax",
+	"description": "Syntax highlighting for strace output",
+	"version": "1.1.0",
+	"publisher": "local",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"categories": [
+		"Programming Languages"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "strace",
+				"aliases": [
+					"strace Log",
+					"strace"
+				],
+				"extensions": [
+					".strace"
+				],
+				"firstLine": "^(\\[pid +\\d+\\] |\\d+ +)?([\\d:.]+ +)?execve\\(\"",
+				"configuration": "./language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "strace",
+				"scopeName": "source.strace",
+				"path": "./syntaxes/strace.tmLanguage.json"
+			}
+		]
+	},
+	"__metadata": {
+		"installedTimestamp": 1796318421296,
+		"targetPlatform": "undefined",
+		"size": 10535
+	}
+}

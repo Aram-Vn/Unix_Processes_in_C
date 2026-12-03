@@ -1,0 +1,54 @@
+execve("/usr/bin/python3", ["python3", "-I", "net.py"], 0x7ffdf863e790 /* 92 vars */) = 0
+access("/etc/ld.so.preload", R_OK)      = -1 ENOENT (No such file or directory)
+fcntl(3, F_GETFD)                       = 0x1 (flags FD_CLOEXEC)
+bind(3, {sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+getsockname(3, {sa_family=AF_INET, sin_port=htons(42643), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+poll([{fd=5, events=POLLIN}], 1, 5)     = 0 (Timeout)
+rt_sigprocmask(SIG_BLOCK, [CHLD TTOU], [], 8) = 0
+rt_sigprocmask(SIG_SETMASK, ~[RTMIN RT_1], [CHLD TTOU], 8) = 0
+fstat(0, {st_mode=S_IFCHR|0666, st_rdev=makedev(0x1, 0x3), ...}) = 0
+getsockname(5, {sa_family=AF_INET, sin_port=htons(42643), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+clock_nanosleep(CLOCK_MONOTONIC, TIMER_ABSTIME, {tv_sec=3039, tv_nsec=838525989}, NULL) = ? ERESTARTNOHAND (To be restarted if no handler)
+syscall_0xbad(0x1, 0x2, 0x3, 0x838f1b0, 0x73f57d1274d0, 0x6) = -1 ENOSYS (Function not implemented)
+56916 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 3<TCP:[317890]>
+56916 bind(3<TCP:[317890]>, {sa_family=AF_INET, sin_port=htons(0), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+56916 rt_sigprocmask(SIG_SETMASK, [],  <unfinished ...>
+56916 <... rt_sigprocmask resumed>NULL, 8) = 0
+56920 <... rseq resumed>)               = 0
+56921 --- stopped by SIGSTOP ---
+56921 +++ exited with 3 +++
+56926 21:18:32.452833 futex(0x705f2860572c, FUTEX_WAKE_PRIVATE, 2147483647) = 0 <0.000018>
+56926 21:18:32.687787 futex(0x21461c80, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+56933 1796318312.752309 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x7d5306e8c000
+56949      0.000346 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0x71890aa29000
+1796318286.785985279 close(3)           = 0 <0.000025191>
+56978<python3> close(3)                 = 0
+[pid 57029] rseq(0x74a0e18dffe0, 0x20, 0, 0x53053053 <unfinished ...>
+[pid 57028] rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+clone3({flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, child_tid=0x74a0e18df990, parent_tid=0x74a0e18df990, exit_signal=0, stack=0x74a0e10df000, stack_size=0x7fff80, tls=0x74a0e18df6c0}strace: Process 57029 attached
+[   3] [00007ce11ee2ea1b] close(3)      = 0
+57020 21:18:34.450870 [   3] [0000737cd485ea1b] close(3</etc/ld.so.cache>) = 0 <0.000019>
+mmap(NULL, 8192, 0x3, 0x22, -1, 0)      = 0x7764293c2000
+mmap(NULL, 8192, 0x3 /* PROT_READ|PROT_WRITE */, 0x22 /* MAP_PRIVATE|MAP_ANONYMOUS */, -1, 0) = 0x7bfa6db87000
+rt_sigaction(17 /* SIGCHLD */, NULL, {sa_handler=0 /* SIG_DFL */, sa_mask=[], sa_flags=0}, 8) = 0
+openat(AT_FDCWD, "\x2f\x65\x74\x63\x2f\x6c\x64\x2e\x73\x6f\x2e\x63\x61\x63\x68\x65", O_RDONLY|O_CLOEXEC) = 3
+openat(AT_FDCWD, "/lib/x86_64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = -1 EACCES (Permission denied) (INJECTED)
+write(1, "a\n", 2)                      = 2 (DELAYED)
+ > /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2(_dl_mcount+0x7bc1) [0x25b61]
+ > /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2(_dl_rtld_di_serinfo+0x222f) [0xc2ef]
+ | 00000  7f 45 4c 46 02 01 01 03  00 00 00 00 00 00 00 00  .ELF............ |
+ | 00010  03 00 3e 00 01 00 00 00  90 a3 02 00 00 00 00 00  ..>............. |
+ | 00020  40 00 00 00 00 00 00 00  10 6e 20 00 00 00 00 00  @........n ..... |
+57041 +++ superseded by execve in pid 57042 +++
+--- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=NULL} ---
++++ killed by SIGSEGV (core dumped) +++
++++ exited with 0 +++
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- ----------------
+ 18.62    0.000121          24         5           mprotect
+ 12.31    0.000080          11         7           openat
+  1.54    0.000010           5         2         2 access
+syscall              calls    errors % time  longest
+---------------- --------- --------- ------ --------
+getdents64               2            18.97 0.000071
+openat                   7            18.03 0.000029
