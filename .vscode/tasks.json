@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${fileDirname}",
+    "shell": {
+      "executable": "/bin/bash",
+      "args": [
+        "-c"
+      ]
+    }
+  },
+  "presentation": {
+    "clear": true,
+    "focus": true,
+    "panel": "shared"
+  },
+  "tasks": [
+    {
+      "label": "build (debug)",
+      "type": "shell",
+      "command": "f='${file}'; case \"$f\" in *.c) src=\"$f\";; *) src=$(ls *.c | grep -v '^solution_' | head -1);; esac; echo \"building $src\"; gcc -g3 -O0 -Wall -Wextra -pthread \"$src\" -o dbg.out",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": "absolute"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "strace: focused",
+      "detail": "Follow forks, hide memory/startup noise, show what each fd is",
+      "type": "shell",
+      "command": ": > trace.strace; code -r trace.strace; strace -f -yy -s 200 -e 'trace=!mmap,munmap,mprotect,brk,pread64,fstat,newfstatat,access,arch_prctl,set_tid_address,set_robust_list,rseq,prlimit64,getrandom' -o trace.strace ./dbg.out",
+      "dependsOn": "build (debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "strace: full",
+      "detail": "Every syscall, with timestamps and durations",
+      "type": "shell",
+      "command": ": > trace.strace; code -r trace.strace; strace -f -tt -T -yy -s 200 -o trace.strace ./dbg.out",
+      "dependsOn": "build (debug)",
+      "problemMatcher": []
+    },
+    {
+      "label": "strace: summary",
+      "detail": "Count, time and errors per syscall",
+      "type": "shell",
+      "command": ": > trace.strace; code -r trace.strace; strace -f -c -o trace.strace ./dbg.out",
+      "dependsOn": "build (debug)",
+      "problemMatcher": []
+    }
+  ]
+}

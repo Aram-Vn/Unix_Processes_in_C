@@ -1,2 +1,6 @@
 *.out
 ping_results.txt
+# my fixes for debug_practice exercises
+solution_*.c
+*.log
+*.strace

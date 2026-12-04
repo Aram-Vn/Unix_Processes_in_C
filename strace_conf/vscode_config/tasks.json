@@ -1,14 +1,32 @@
 {
   "version": "2.0.0",
-  "options": { "cwd": "${fileDirname}", "shell": { "executable": "/bin/bash", "args": ["-c"] } },
-  "presentation": { "clear": true, "focus": true, "panel": "shared" },
+  "options": {
+    "cwd": "${fileDirname}",
+    "shell": {
+      "executable": "/bin/bash",
+      "args": [
+        "-c"
+      ]
+    }
+  },
+  "presentation": {
+    "clear": true,
+    "focus": true,
+    "panel": "shared"
+  },
   "tasks": [
     {
       "label": "build (debug)",
       "type": "shell",
-      "command": "gcc -g3 -O0 -Wall -Wextra \"${fileDirname}\"/*.c -o dbg.out",
-      "problemMatcher": { "base": "$gcc", "fileLocation": "absolute" },
-      "group": { "kind": "build", "isDefault": true }
+      "command": "f='${file}'; case \"$f\" in *.c) src=\"$f\";; *) src=$(ls *.c | grep -v '^solution_' | head -1);; esac; echo \"building $src\"; gcc -g3 -O0 -Wall -Wextra -pthread \"$src\" -o dbg.out",
+      "problemMatcher": {
+        "base": "$gcc",
+        "fileLocation": "absolute"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
     },
     {
       "label": "strace: focused",

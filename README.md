@@ -77,6 +77,12 @@ Install:
 
 The colors table, an annotated example and details of each script are in [strace_conf/README.md](strace_conf/README.md).
 
+## Debugging practice
+
+[`debug_practice/`](debug_practice/) has 9 broken programs (segfault, hanging pipe, deadlock, race condition,
+zombies, `EINTR`, failed `exec`, buffer overflow, missing config file) to find and fix with strace and gdb.
+Each has a bug report, hints and a full solution.
+
 ## VS Code shortcuts (strace and gdb)
 
 With any lesson's `.c` file open:
