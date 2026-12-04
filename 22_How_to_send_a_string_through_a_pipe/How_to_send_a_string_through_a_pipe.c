@@ -14,6 +14,7 @@ int main()
     int fd[2];
     if (pipe(fd) == -1)
     {
+        perror("pipe");
         return 1;
     }
 
@@ -21,12 +22,14 @@ int main()
 
     if (pid < 0)
     {
+        close(fd[PIPE_READ]);
+        close(fd[PIPE_WRITE]);
         return 2;
     }
 
     if(pid == 0)
     {
-        close(PIPE_READ);
+        close(fd[PIPE_READ]);
         char str[200];
 
         printf("Input string: ");\
@@ -39,7 +42,7 @@ int main()
             return 3;
         }
 
-        str[strlen(str) - 1] = '\0';
+        str[strcspn(str, "\n")] = '\0';
 
         int n = strlen(str) + 1;
         if (write(fd[PIPE_WRITE], &n, sizeof(n)) != sizeof(n))
@@ -47,7 +50,7 @@ int main()
             close(fd[PIPE_WRITE]);
             return 4;
         }
-        printf("child sent n %d", n);
+        printf("child sent n %d\n", n);
 
 
         if (write(fd[PIPE_WRITE], str, n) != n)
@@ -55,30 +58,36 @@ int main()
             close(fd[PIPE_WRITE]);
             return 5;
         }
-        printf("child: sent %s", str);
+        printf("child: sent %s\n", str);
 
-        close(PIPE_WRITE);
+        close(fd[PIPE_WRITE]);
     }
     else
     {
-        close(PIPE_WRITE);
+        close(fd[PIPE_WRITE]);
         char str[200];
         int n = 0;
 
-        if((read(fd[PIPE_READ], &n, sizeof(n))) < 0)
+        if (read(fd[PIPE_READ], &n, sizeof(n)) != sizeof(n))
         {
+            close(fd[PIPE_READ]);
+            waitpid(pid, NULL, 0);
             return 5;
         }
 
-        printf("parent: get n %d", n);
+        printf("parent: get n %d\n", n);
 
 
-        if((read(fd[PIPE_READ], str, sizeof(char) * n)) < 0)
+        if (read(fd[PIPE_READ], str, n) != n)
         {
+            fprintf(stderr, "Failed to receive complete string\n");
+            close(fd[PIPE_READ]);
+            waitpid(pid, NULL, 0);
             return 6;
         }
 
-        printf("parent: get %s", str);
+        close(fd[PIPE_READ]);
+        printf("parent: get %s\n", str);
         wait(NULL);
     }
 }
