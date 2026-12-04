@@ -77,6 +77,26 @@ How it is colored:
 - `--- SIGCHLD {...} ---` and `--- SIGINT ...`: purple (signal delivered).
 - `+++ killed by SIGINT +++`: red (the process died).
 
+## One file per process: `strace-ff.sh`
+
+`strace -ff -o tr ./prog` writes `tr.<PID>` files, so they get no colors, and you can't tell which
+process is which. This script runs it and names each file after the program that process ran:
+
+```bash
+../strace_conf/strace-ff.sh ./a.out
+../strace_conf/strace-ff.sh -yy -e trace=pipe2,dup2,close,execve,wait4 -- ./a.out   # strace options before --
+```
+```
+PID    program          how it ended             file
+86554  p.out            killed by SIGINT         trace.86554.p.out.strace
+    86555  ping             exited with 2            trace.86555.ping.strace
+    86556  grep             killed by SIGINT         trace.86556.grep.strace
+```
+- Indentation shows parent → child (found from each process's `clone`/`fork` result).
+- A child that never called `exec` is named after its parent, e.g. `p.out-child`.
+- Ctrl+C on a hung program still saves the files.
+- Old `trace.*.strace` files are deleted first. Use `PREFIX=name` to keep several runs.
+
 ## VS Code tasks (after `install.sh /path/to/project`)
 
 Open any `.c` file, then:
@@ -93,6 +113,7 @@ Open any `.c` file, then:
 ```
 strace_conf/
 ├── README.md
+├── strace-ff.sh              one trace file per process, named by program
 ├── example.strace            one line of each output type
 ├── images/                   screenshots
 ├── vscode_config/
