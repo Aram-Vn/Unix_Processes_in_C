@@ -33,7 +33,7 @@ int main()
 {
     int fd[NUM_PIPES][2];
 
-    for (int i = 0; i < 3; ++i)
+    for (int i = 0; i < NUM_PIPES; ++i)
     {
         if (pipe(fd[i]) == -1)
         {
